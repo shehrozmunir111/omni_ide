@@ -1,0 +1,38 @@
+[build-system]
+requires      = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name            = "omni-ide-v2"
+version         = "2.0.0"
+description     = "Self-healing AI-powered IDE — 53-model tiered rotation engine"
+readme          = "README.md"
+requires-python = ">=3.10"
+license         = { text = "MIT" }
+
+dependencies = [
+    "PyQt6>=6.6.0",
+    "PyQt6-QScintilla>=2.14.0",
+    "litellm>=1.40.0",
+    "watchdog>=4.0.0",
+    "orjson>=3.9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-qt>=4.4", "black", "ruff", "mypy"]
+
+[project.scripts]
+omni-ide = "launch:_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.ruff]
+line-length    = 100
+target-version = "py310"
+select         = ["E", "F", "W", "I", "UP", "B"]
+ignore         = ["E501", "B008"]
+
+[tool.black]
+line-length    = 100
+target-version = ["py310", "py311", "py312"]
